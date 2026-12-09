@@ -1,7 +1,9 @@
 README.md
 pyproject.toml
 src/formalpilot/__init__.py
+src/formalpilot/analyzer.py
 src/formalpilot/cli.py
+src/formalpilot/schemas.py
 src/formalpilot.egg-info/PKG-INFO
 src/formalpilot.egg-info/SOURCES.txt
 src/formalpilot.egg-info/dependency_links.txt
