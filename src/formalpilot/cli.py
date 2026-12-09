@@ -185,5 +185,97 @@ def verify(
         print(f"[red]Formal execution error: {exc}[/red]")
         raise typer.Exit(code=1)
 
+
+
+@app.command()
+def diagnose(
+    project: Path = typer.Argument(
+        ...,
+        exists=True,
+        dir_okay=False,
+        readable=True,
+        help="SymbiYosys project to execute and diagnose."
+    ),
+    timeout: int = typer.Option(
+        300,
+        min=1,
+        max=3600,
+        help="Formal execution timeout in seconds."
+    ),
+):
+    """Run formal verification and diagnose its counterexample."""
+
+    import json
+
+    from formalpilot.vcd_parser import extract_vcd_evidence
+    from formalpilot.diagnoser import diagnose_counterexample
+
+    try:
+        print(f"[cyan]Running formal verification: {project}[/cyan]")
+
+        result = run_sby(project, timeout=timeout)
+        status = result["status"]
+
+        print(f"[bold]Formal status: {status}[/bold]")
+
+        if status == "PASS":
+            print("[green]Proof passed. No failure diagnosis needed.[/green]")
+            raise typer.Exit(code=0)
+
+        if status == "TIMEOUT":
+            print("[yellow]Formal run timed out. No definitive diagnosis.[/yellow]")
+            raise typer.Exit(code=1)
+
+        if status != "FAIL":
+            print("[yellow]Formal result is inconclusive.[/yellow]")
+            raise typer.Exit(code=1)
+
+        workdir = Path(result["workdir"])
+        vcd_files = sorted(workdir.rglob("trace.vcd"))
+
+        evidence = None
+
+        if vcd_files:
+            print(f"[cyan]Parsing counterexample: {vcd_files[0]}[/cyan]")
+            evidence = extract_vcd_evidence(vcd_files[0])
+        else:
+            print("[yellow]No VCD trace found.[/yellow]")
+
+        print("[cyan]Sending formal evidence to Gemini...[/cyan]")
+
+        diagnosis = diagnose_counterexample(
+            formal_log=result["output"],
+            vcd_evidence=evidence,
+        )
+
+        report = {
+            "formal_status": status,
+            "formal_log": result["log_file"],
+            "vcd_evidence": evidence,
+            "diagnosis": diagnosis.model_dump(),
+        }
+
+        output_file = Path(result["workdir"]) / "diagnosis.json"
+        output_file.write_text(
+            json.dumps(report, indent=2),
+            encoding="utf-8"
+        )
+
+        print("\n[bold green]AI diagnosis completed[/bold green]")
+        print(f"Failure type: {diagnosis.failure_type}")
+        print(f"Severity: {diagnosis.severity}")
+        print(f"Root cause: {diagnosis.root_cause}")
+        print(f"Affected signals: {diagnosis.affected_signals}")
+        print(f"Confidence: {diagnosis.confidence:.2f}")
+        print(f"Recommended action: {diagnosis.recommended_action}")
+        print(f"Evidence limitations: {diagnosis.evidence_limitations}")
+        print(f"\nSaved report: {output_file}")
+
+    except typer.Exit:
+        raise
+    except Exception as exc:
+        print(f"[red]Diagnosis failed: {exc}[/red]")
+        raise typer.Exit(code=1)
+
 if __name__ == "__main__":
     app()

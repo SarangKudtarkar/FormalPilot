@@ -8,13 +8,13 @@ module testbench(input clock, output reg genclock);
 `endif
   reg genclock = 1;
   reg [31:0] cycle = 0;
-  reg [3:0] PI_a;
   reg [0:0] PI_sel;
   reg [3:0] PI_b;
+  reg [3:0] PI_a;
   formal_top UUT (
-    .a(PI_a),
     .sel(PI_sel),
-    .b(PI_b)
+    .b(PI_b),
+    .a(PI_a)
   );
 `ifndef VERILATOR
   initial begin
@@ -35,9 +35,9 @@ module testbench(input clock, output reg genclock);
 `endif
 
     // state 0
-    PI_a = 4'b0001;
     PI_sel = 1'b1;
     PI_b = 4'b0000;
+    PI_a = 4'b0001;
   end
   always @(posedge clock) begin
     genclock <= cycle < 0;

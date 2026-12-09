@@ -3,8 +3,11 @@ pyproject.toml
 src/formalpilot/__init__.py
 src/formalpilot/analyzer.py
 src/formalpilot/cli.py
+src/formalpilot/diagnoser.py
+src/formalpilot/diagnosis_schema.py
 src/formalpilot/formal.py
 src/formalpilot/schemas.py
+src/formalpilot/vcd_parser.py
 src/formalpilot.egg-info/PKG-INFO
 src/formalpilot.egg-info/SOURCES.txt
 src/formalpilot.egg-info/dependency_links.txt

@@ -1,5 +1,8 @@
-Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
-Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+Elapsed clock time [H:MM:SS (secs)]: 0:00:03 (3)
+Elapsed process time [H:MM:SS (secs)]: 0:00:04 (4)
 engine_0 (smtbmc z3) returned FAIL for basecase
+engine_0 (smtbmc z3) returned FAIL for induction
 counterexample trace [basecase]: engine_0/trace.vcd
+  failed assertion formal_top.$assert$equivalence.sv:15$8 at equivalence.sv:15.20-16.48 in step 0
+counterexample trace [induction]: engine_0/trace_induct.vcd
   failed assertion formal_top.$assert$equivalence.sv:15$8 at equivalence.sv:15.20-16.48 in step 0

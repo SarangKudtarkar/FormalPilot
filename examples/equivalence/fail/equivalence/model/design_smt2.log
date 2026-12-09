@@ -64,6 +64,6 @@ Module formal_top directly or indirectly contains formal properties -> setting "
 6.2. Executing DEMUXMAP pass.
 Creating SMT-LIBv2 representation of module formal_top.
 
-End of script. Logfile hash: 6e42c6b9df, CPU: user 0.00s system 0.01s, MEM: 15.80 MB peak
+End of script. Logfile hash: 6e42c6b9df, CPU: user 0.00s system 0.01s, MEM: 16.50 MB peak
 Yosys 0.33 (git sha1 2584903a060)
-Time spent: 62% 2x write_smt2 (0 sec), 19% 2x read_rtlil (0 sec), ...
+Time spent: 64% 2x write_smt2 (0 sec), 17% 2x read_rtlil (0 sec), ...

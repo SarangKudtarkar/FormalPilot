@@ -183,6 +183,6 @@ Module formal_top directly or indirectly contains formal properties -> setting "
 5. Executing RTLIL backend.
 Output filename: ../model/design.il
 
-End of script. Logfile hash: 5bf2964ece, CPU: user 0.01s system 0.01s, MEM: 15.80 MB peak
+End of script. Logfile hash: 5bf2964ece, CPU: user 0.02s system 0.00s, MEM: 16.50 MB peak
 Yosys 0.33 (git sha1 2584903a060)
-Time spent: 31% 5x opt_expr (0 sec), 29% 4x opt_clean (0 sec), ...
+Time spent: 31% 5x opt_expr (0 sec), 30% 4x opt_clean (0 sec), ...
