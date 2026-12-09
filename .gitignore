@@ -1,8 +1,71 @@
-.venv/
-.env
+# Python
 __pycache__/
+*.py[cod]
+*.egg-info/
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
 .coverage
 htmlcov/
-*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Build artifacts
+build/
+dist/
+wheels/
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Operating system
 .DS_Store
+Thumbs.db
+
+# Formal verification generated artifacts
+**/engine_*/
+**/trace.vcd
+**/trace_tb.v
+**/trace.yw
+**/trace.smtc
+**/status
+**/logfile.txt
+**/formalpilot.log
+**/diagnosis.json
+**/proposed_patch.diff
+**/proposed_patch.json
+
+# Simulation outputs
+*.vvp
+*.fst
+*.lxt
+*.lxt2
+*.wlf
+*.fsdb
+*.jou
+*.tmp
+
+# Keep source RTL, formal projects and examples tracked
+!examples/**/*.sv
+!examples/**/*.v
+!examples/**/*.sby
+
+# Environment secrets
+.env
+.env.*
+!.env.example

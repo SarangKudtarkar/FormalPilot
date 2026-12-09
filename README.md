@@ -5,6 +5,8 @@ orchestrator. It adopts the existing `hw-ci-platform` agent's integration
 pattern: Gemini via `google-genai`, Pydantic validation, explicit function
 schemas, and a bounded agent/tool loop with an allowlisted dispatcher.
 
+FormalPilot_Workflow
+![FormalPilot Workflow](images/FormalPilot_Workflow.png)
 ## Bootstrap
 
 ```bash
@@ -48,8 +50,3 @@ clear termination rules.
 - `references/hw-ci-platform/` — reference project clone
 - `datasets/formal_blocks/` — RTL dataset clone
 
-## Security and configuration
-
-Never commit `.env`. Keep tool functions allowlisted and validate arguments
-before invoking tools. Run formal tools in a controlled working directory and
-apply timeouts/resource limits when execution support is implemented.
