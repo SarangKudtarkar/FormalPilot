@@ -1,0 +1,15 @@
+README.md
+pyproject.toml
+src/formalpilot/__init__.py
+src/formalpilot/cli.py
+src/formalpilot.egg-info/PKG-INFO
+src/formalpilot.egg-info/SOURCES.txt
+src/formalpilot.egg-info/dependency_links.txt
+src/formalpilot.egg-info/entry_points.txt
+src/formalpilot.egg-info/requires.txt
+src/formalpilot.egg-info/top_level.txt
+src/formalpilot/agent/__init__.py
+src/formalpilot/agent/gemini_client.py
+src/formalpilot/agent/schemas.py
+src/formalpilot/agent/tools.py
+tests/test_schemas.py

@@ -1,0 +1,2 @@
+[console_scripts]
+formalpilot = formalpilot.cli:app
