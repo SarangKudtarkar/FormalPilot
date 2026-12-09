@@ -1,0 +1,13 @@
+[options]
+mode prove
+depth 1
+
+[engines]
+smtbmc z3
+
+[script]
+read -formal equivalence.sv
+prep -top formal_top
+
+[files]
+equivalence.sv

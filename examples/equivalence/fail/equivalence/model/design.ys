@@ -1,0 +1,8 @@
+# running in equivalence/src/
+read -formal equivalence.sv
+prep -top formal_top
+
+hierarchy -smtcheck
+rename -witness
+write_jny -no-connections ../model/design.json
+write_rtlil ../model/design.il

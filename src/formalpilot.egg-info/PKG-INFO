@@ -1,6 +1,6 @@
 Metadata-Version: 2.4
 Name: formalpilot
-Version: 0.1.0
+Version: 0.3.0
 Summary: Gemini-assisted RTL formal verification orchestration
 Requires-Python: >=3.10
 Requires-Dist: google-genai>=1.0.0

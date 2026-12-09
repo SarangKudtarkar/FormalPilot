@@ -2,6 +2,8 @@
 
 import json
 import os
+from pathlib import Path
+from formalpilot.formal import run_sby
 import shutil
 
 import typer
@@ -129,6 +131,59 @@ def analyze(
         print(f"\n[red]Analysis failed: {exc}[/red]")
         raise typer.Exit(code=1)
 
+
+
+
+@app.command()
+def verify(
+    project: Path = typer.Argument(
+        ...,
+        exists=True,
+        dir_okay=False,
+        readable=True,
+        help="Path to a SymbiYosys .sby project."
+    ),
+    timeout: int = typer.Option(
+        300,
+        min=1,
+        max=3600,
+        help="Maximum execution time in seconds."
+    ),
+):
+    """Run a SymbiYosys formal verification project."""
+
+    try:
+        print(f"[cyan]Running formal project: {project}[/cyan]")
+
+        result = run_sby(project, timeout=timeout)
+
+        status = result["status"]
+        log_file = result["log_file"]
+
+        if status == "PASS":
+            print("[bold green]FORMAL VERIFICATION: PASS[/bold green]")
+        elif status == "FAIL":
+            print("[bold red]FORMAL VERIFICATION: FAIL[/bold red]")
+        elif status == "TIMEOUT":
+            print("[bold yellow]FORMAL VERIFICATION: TIMEOUT[/bold yellow]")
+        else:
+            print("[bold yellow]FORMAL VERIFICATION: UNKNOWN[/bold yellow]")
+
+        print(f"Work directory: {result['workdir']}")
+        print(f"Log file: {log_file}")
+
+        if status != "PASS":
+            if result["output"]:
+                print("\\n[bold]Tool output (last 4000 characters):[/bold]")
+                print(result["output"][-4000:])
+
+            raise typer.Exit(code=1)
+
+    except typer.Exit:
+        raise
+    except Exception as exc:
+        print(f"[red]Formal execution error: {exc}[/red]")
+        raise typer.Exit(code=1)
 
 if __name__ == "__main__":
     app()
