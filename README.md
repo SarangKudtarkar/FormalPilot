@@ -26,17 +26,25 @@ run proofs, or guarantee that any RTL design is correct.
 
 1. **Gemini agent** — use `GEMINI_API_KEY` and `GEMINI_MODEL`; follow the
    reference project's explicit function-calling approach.
+
+![FormalPilot Setup](images/FormalPilot_Check.png)
+
 2. **Validated contracts** — validate final structured results with Pydantic.
 3. **Allowlisted tools** — expose narrowly scoped RTL inspection, property
    checking, formal execution, and counterexample-reading functions. Model
    output must never be executed as arbitrary shell commands.
+
+![FormalPilot Verify](images/FormalPilot_Verify.png)
+   
 4. **Formal backend** — keep the backend hybrid/extensible, initially targeting
    Yosys + SymbiYosys with Z3 and Boolector, with other engines added behind a
    common adapter.
 5. **Evidence** — preserve tool logs, generated harnesses, proof status, and
    counterexample traces for reproducibility.
 
-![FormalPilot Workflow](images/FormalPilot_Diagnosis.png)
+![FormalPilot Diagnosis](images/FormalPilot_Diagnosis.png)
+
+
 
 The agent loop should have a strict maximum call count (initially two, matching
 the reference project's bounded approach), explicit tool schemas, and a
