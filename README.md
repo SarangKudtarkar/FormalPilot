@@ -12,7 +12,7 @@ schemas, and a bounded agent/tool loop with an allowlisted dispatcher.
     src="images/FormalPilot_Diagnosis.png"
     alt="FormalPilot Diagnosis"
     width="100%"
-    style="max-height: none;"
+    height="700"
   />
 </p>
 
