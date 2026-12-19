@@ -7,7 +7,11 @@ orchestrator. It adopts the existing `hw-ci-platform` agent's integration
 pattern: Gemini via `google-genai`, Pydantic validation, explicit function
 schemas, and a bounded agent/tool loop with an allowlisted dispatcher.
 
-![FormalPilot Diagnosis](images/FormalPilot_Diagnosis.png)
+
+<p align="center">
+  <img src="images/FormalPilot_Diagnosis.png" alt="FormalPilot Diagnosis" width="100%">
+</p>
+
 ## Bootstrap
 
 ```bash
