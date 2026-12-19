@@ -1,11 +1,13 @@
 # FormalPilot
 
+![FormalPilot Workflow](images/FormalPilot_Workflow.png)
+
 FormalPilot is a separate workspace for an AI-assisted RTL formal-verification
 orchestrator. It adopts the existing `hw-ci-platform` agent's integration
 pattern: Gemini via `google-genai`, Pydantic validation, explicit function
 schemas, and a bounded agent/tool loop with an allowlisted dispatcher.
 
-![FormalPilot Workflow](images/FormalPilot_Workflow.png)
+![FormalPilot Diagnosis](images/FormalPilot_Diagnosis.png)
 ## Bootstrap
 
 ```bash
@@ -42,7 +44,7 @@ run proofs, or guarantee that any RTL design is correct.
 5. **Evidence** — preserve tool logs, generated harnesses, proof status, and
    counterexample traces for reproducibility.
 
-![FormalPilot Diagnosis](images/FormalPilot_Diagnosis.png)
+
 
 
 
