@@ -5,7 +5,6 @@ orchestrator. It adopts the existing `hw-ci-platform` agent's integration
 pattern: Gemini via `google-genai`, Pydantic validation, explicit function
 schemas, and a bounded agent/tool loop with an allowlisted dispatcher.
 
-FormalPilot_Workflow
 ![FormalPilot Workflow](images/FormalPilot_Workflow.png)
 ## Bootstrap
 
@@ -37,6 +36,8 @@ run proofs, or guarantee that any RTL design is correct.
 5. **Evidence** — preserve tool logs, generated harnesses, proof status, and
    counterexample traces for reproducibility.
 
+![FormalPilot Workflow](images/FormalPilot_Diagnosis.png)
+
 The agent loop should have a strict maximum call count (initially two, matching
 the reference project's bounded approach), explicit tool schemas, and a
 Pydantic-validated terminal result. Increase the bound only with tests and
@@ -50,3 +51,13 @@ clear termination rules.
 - `references/hw-ci-platform/` — reference project clone
 - `datasets/formal_blocks/` — RTL dataset clone
 
+## Limitations
+1. Incomplete End-to-End Automation: The repository does not yet provide a fully automated RTL formal-verification workflow, including property generation and proof execution.
+
+2. Limited AI Agent Capabilities: The agent uses a bounded execution loop, which may restrict complex multi-step verification tasks.
+
+3. Dependence on RTL Specifications: The quality of generated verification properties depends on the completeness and accuracy of the provided design specifications.
+
+4. Formal Verification Scalability: Verifying large or complex RTL designs may require significant computational resources and longer execution times.
+
+5. Limited Validation and Benchmarking: The project needs broader testing across different RTL designs and verification scenarios to establish its reliability and effectiveness.

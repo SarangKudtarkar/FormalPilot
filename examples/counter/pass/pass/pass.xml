@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+<testsuite timestamp="2026-12-09T10:38:30" hostname="DESKTOP-16PSGI5" package="pass" id="0" name="default" tests="1" errors="0" failures="0" time="1" skipped="0">
+<properties>
+<property name="os" value="Linux"/>
+<property name="expect" value="PASS"/>
+<property name="status" value="PASS"/>
+</properties>
+<testcase classname="default" name="build execution" time="0">
+</testcase>
+<testcase classname="default" name="Property ASSERT in counter_equiv at counter_equiv.v:44.32-45.40" time="0" type="ASSERT" location="counter_equiv.v:44.32-45.40" id="$assert$counter_equiv.v:44$8">
+</testcase>
+<system-out>SBY 10:38:29 [pass] Removing directory '/home/sarang/llm_projects/FormalPilot/examples/counter/pass/pass'.
+SBY 10:38:29 [pass] Copy '/home/sarang/llm_projects/FormalPilot/examples/counter/pass/counter_equiv.v' to '/home/sarang/llm_projects/FormalPilot/examples/counter/pass/pass/src/counter_equiv.v'.
+SBY 10:38:29 [pass] engine_0: smtbmc z3
+SBY 10:38:29 [pass] base: starting process &quot;cd pass/src; yosys -ql ../model/design.log ../model/design.ys&quot;
+SBY 10:38:29 [pass] base: Warning: Wire counter_equiv.\clk is used but has no driver.
+SBY 10:38:29 [pass] base: finished (returncode=0)
+SBY 10:38:29 [pass] prep: starting process &quot;cd pass/model; yosys -ql design_prep.log design_prep.ys&quot;
+SBY 10:38:30 [pass] prep: Warning: Wire counter_equiv.\clk is used but has no driver.
+SBY 10:38:30 [pass] prep: finished (returncode=0)
+SBY 10:38:30 [pass] smt2: starting process &quot;cd pass/model; yosys -ql design_smt2.log design_smt2.ys&quot;
+SBY 10:38:30 [pass] smt2: finished (returncode=0)
+SBY 10:38:30 [pass] engine_0.basecase: starting process &quot;cd pass; yosys-smtbmc -s z3 --presat --noprogress -t 20  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2&quot;
+SBY 10:38:30 [pass] engine_0.induction: starting process &quot;cd pass; yosys-smtbmc -s z3 --presat -i --noprogress -t 20  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2&quot;
+SBY 10:38:30 [pass] engine_0.basecase: ##   0:00:00  Solver: z3
+SBY 10:38:30 [pass] engine_0.basecase: ##   0:00:00  Checking assumptions in step 0..
+SBY 10:38:30 [pass] engine_0.induction: ##   0:00:00  Solver: z3
+SBY 10:38:30 [pass] engine_0.induction: ##   0:00:00  Trying induction in step 20..
+SBY 10:38:30 [pass] engine_0.basecase: ##   0:00:00  Checking assertions in step 0..
+SBY 10:38:30 [pass] engine_0.basecase: ##   0:00:00  Checking assumptions in step 1..
+SBY 10:38:30 [pass] engine_0.basecase: ##   0:00:00  Checking assertions in step 1..
+SBY 10:38:30 [pass] engine_0.basecase: ##   0:00:00  Checking assumptions in step 2..
+SBY 10:38:30 [pass] engine_0.basecase: ##   0:00:00  Checking assertions in step 2..
+SBY 10:38:30 [pass] engine_0.basecase: ##   0:00:00  Checking assumptions in step 3..
+SBY 10:38:30 [pass] engine_0.basecase: ##   0:00:00  Checking assertions in step 3..
+SBY 10:38:30 [pass] engine_0.basecase: ##   0:00:00  Checking assumptions in step 4..
+SBY 10:38:30 [pass] engine_0.basecase: ##   0:00:00  Checking assertions in step 4..
+SBY 10:38:30 [pass] engine_0.basecase: ##   0:00:00  Checking assumptions in step 5..
+SBY 10:38:30 [pass] engine_0.basecase: ##   0:00:00  Checking assertions in step 5..
+SBY 10:38:30 [pass] engine_0.basecase: ##   0:00:00  Checking assumptions in step 6..
+SBY 10:38:30 [pass] engine_0.basecase: ##   0:00:00  Checking assertions in step 6..
+SBY 10:38:30 [pass] engine_0.basecase: ##   0:00:00  Checking assumptions in step 7..
+SBY 10:38:30 [pass] engine_0.basecase: ##   0:00:00  Checking assertions in step 7..
+SBY 10:38:30 [pass] engine_0.basecase: ##   0:00:00  Checking assumptions in step 8..
+SBY 10:38:30 [pass] engine_0.basecase: ##   0:00:00  Checking assertions in step 8..
+SBY 10:38:30 [pass] engine_0.basecase: ##   0:00:00  Checking assumptions in step 9..
+SBY 10:38:30 [pass] engine_0.basecase: ##   0:00:00  Checking assertions in step 9..
+SBY 10:38:30 [pass] engine_0.basecase: ##   0:00:00  Checking assumptions in step 10..
+SBY 10:38:30 [pass] engine_0.basecase: ##   0:00:00  Checking assertions in step 10..
+SBY 10:38:30 [pass] engine_0.basecase: ##   0:00:00  Checking assumptions in step 11..
+SBY 10:38:30 [pass] engine_0.basecase: ##   0:00:00  Checking assertions in step 11..
+SBY 10:38:30 [pass] engine_0.basecase: ##   0:00:00  Checking assumptions in step 12..
+SBY 10:38:30 [pass] engine_0.basecase: ##   0:00:00  Checking assertions in step 12..
+SBY 10:38:30 [pass] engine_0.basecase: ##   0:00:00  Checking assumptions in step 13..
+SBY 10:38:30 [pass] engine_0.basecase: ##   0:00:00  Checking assertions in step 13..
+SBY 10:38:30 [pass] engine_0.basecase: ##   0:00:00  Checking assumptions in step 14..
+SBY 10:38:30 [pass] engine_0.basecase: ##   0:00:00  Checking assertions in step 14..
+SBY 10:38:30 [pass] engine_0.basecase: ##   0:00:00  Checking assumptions in step 15..
+SBY 10:38:30 [pass] engine_0.basecase: ##   0:00:00  Checking assertions in step 15..
+SBY 10:38:30 [pass] engine_0.basecase: ##   0:00:00  Checking assumptions in step 16..
+SBY 10:38:30 [pass] engine_0.basecase: ##   0:00:00  Checking assertions in step 16..
+SBY 10:38:30 [pass] engine_0.basecase: ##   0:00:00  Checking assumptions in step 17..
+SBY 10:38:30 [pass] engine_0.basecase: ##   0:00:00  Checking assertions in step 17..
+SBY 10:38:30 [pass] engine_0.basecase: ##   0:00:00  Checking assumptions in step 18..
+SBY 10:38:30 [pass] engine_0.basecase: ##   0:00:00  Checking assertions in step 18..
+SBY 10:38:30 [pass] engine_0.basecase: ##   0:00:00  Checking assumptions in step 19..
+SBY 10:38:30 [pass] engine_0.basecase: ##   0:00:00  Checking assertions in step 19..
+SBY 10:38:30 [pass] engine_0.basecase: ##   0:00:00  Status: passed
+SBY 10:38:30 [pass] engine_0.basecase: finished (returncode=0)
+SBY 10:38:30 [pass] engine_0.basecase: Status returned by engine for basecase: pass
+SBY 10:38:30 [pass] engine_0.induction: ##   0:00:00  Trying induction in step 19..
+SBY 10:38:30 [pass] engine_0.induction: ##   0:00:00  Trying induction in step 18..
+SBY 10:38:30 [pass] engine_0.induction: ##   0:00:00  Temporal induction successful.
+SBY 10:38:30 [pass] engine_0.induction: ##   0:00:00  Status: passed
+SBY 10:38:30 [pass] engine_0.induction: finished (returncode=0)
+SBY 10:38:30 [pass] engine_0.induction: Status returned by engine for induction: pass
+SBY 10:38:30 [pass] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:01 (1)
+SBY 10:38:30 [pass] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:01 (1)
+SBY 10:38:30 [pass] summary: engine_0 (smtbmc z3) returned pass for basecase
+SBY 10:38:30 [pass] summary: engine_0 (smtbmc z3) returned pass for induction
+SBY 10:38:30 [pass] summary: engine_0 did not produce any traces
+SBY 10:38:30 [pass] summary: successful proof by k-induction.
+SBY 10:38:30 [pass] DONE (PASS, rc=0)
+</system-out>
+<system-err>
+</system-err>
+</testsuite>
+</testsuites>

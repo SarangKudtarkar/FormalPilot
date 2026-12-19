@@ -2,10 +2,14 @@ README.md
 pyproject.toml
 src/formalpilot/__init__.py
 src/formalpilot/analyzer.py
+src/formalpilot/api.py
 src/formalpilot/cli.py
 src/formalpilot/diagnoser.py
 src/formalpilot/diagnosis_schema.py
 src/formalpilot/formal.py
+src/formalpilot/repair.py
+src/formalpilot/repair_engine.py
+src/formalpilot/repair_schema.py
 src/formalpilot/schemas.py
 src/formalpilot/vcd_parser.py
 src/formalpilot.egg-info/PKG-INFO

@@ -1,0 +1,333 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.33 (git sha1 2584903a060)
+
+
+-- Executing script file `../model/design.ys' --
+
+1. Executing Verilog-2005 frontend: counter_equiv.v
+Parsing formal SystemVerilog input from `counter_equiv.v' to AST representation.
+Storing AST representation for module `$abstract\reference_counter'.
+Storing AST representation for module `$abstract\implementation_counter'.
+Storing AST representation for module `$abstract\counter_equiv'.
+Successfully finished Verilog frontend.
+
+2. Executing PREP pass.
+
+2.1. Executing HIERARCHY pass (managing design hierarchy).
+
+2.2. Executing AST frontend in derive mode using pre-parsed AST for module `\counter_equiv'.
+Generating RTLIL representation for module `\counter_equiv'.
+
+2.2.1. Analyzing design hierarchy..
+Top module:  \counter_equiv
+
+2.2.2. Executing AST frontend in derive mode using pre-parsed AST for module `\implementation_counter'.
+Generating RTLIL representation for module `\implementation_counter'.
+
+2.2.3. Executing AST frontend in derive mode using pre-parsed AST for module `\reference_counter'.
+Generating RTLIL representation for module `\reference_counter'.
+
+2.2.4. Analyzing design hierarchy..
+Top module:  \counter_equiv
+Used module:     \implementation_counter
+Used module:     \reference_counter
+
+2.2.5. Analyzing design hierarchy..
+Top module:  \counter_equiv
+Used module:     \implementation_counter
+Used module:     \reference_counter
+Removing unused module `$abstract\counter_equiv'.
+Removing unused module `$abstract\implementation_counter'.
+Removing unused module `$abstract\reference_counter'.
+Removed 3 unused modules.
+Module counter_equiv directly or indirectly contains formal properties -> setting "keep" attribute.
+Mapping positional arguments of cell counter_equiv.impl_inst (implementation_counter).
+Mapping positional arguments of cell counter_equiv.ref_inst (reference_counter).
+
+2.3. Executing PROC pass (convert processes to netlists).
+
+2.3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+2.3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$counter_equiv.v:9$14 in module reference_counter.
+Marked 1 switch rules as full_case in process $proc$counter_equiv.v:25$11 in module implementation_counter.
+Removed a total of 0 dead cases.
+
+2.3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 5 assignments to connections.
+
+2.3.4. Executing PROC_INIT pass (extract init attributes).
+Found init rule in `\reference_counter.$proc$counter_equiv.v:0$16'.
+  Set init value: \count = 4'0000
+Found init rule in `\implementation_counter.$proc$counter_equiv.v:0$13'.
+  Set init value: \count = 4'0000
+Found init rule in `\counter_equiv.$proc$counter_equiv.v:0$9'.
+  Set init value: $formal$counter_equiv.v:44$1_EN = 1'0
+
+2.3.5. Executing PROC_ARST pass (detect async resets in processes).
+
+2.3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~4 debug messages>
+
+2.3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\reference_counter.$proc$counter_equiv.v:0$16'.
+Creating decoders for process `\reference_counter.$proc$counter_equiv.v:9$14'.
+     1/1: $0\count[3:0]
+Creating decoders for process `\implementation_counter.$proc$counter_equiv.v:0$13'.
+Creating decoders for process `\implementation_counter.$proc$counter_equiv.v:25$11'.
+     1/1: $0\count[3:0]
+Creating decoders for process `\counter_equiv.$proc$counter_equiv.v:0$9'.
+Creating decoders for process `\counter_equiv.$proc$counter_equiv.v:44$4'.
+
+2.3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+2.3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\reference_counter.\count' using process `\reference_counter.$proc$counter_equiv.v:9$14'.
+  created $dff cell `$procdff$27' with positive edge clock.
+Creating register for signal `\implementation_counter.\count' using process `\implementation_counter.$proc$counter_equiv.v:25$11'.
+  created $dff cell `$procdff$28' with positive edge clock.
+Creating register for signal `\counter_equiv.$formal$counter_equiv.v:44$1_CHECK' using process `\counter_equiv.$proc$counter_equiv.v:44$4'.
+  created $ff cell `$procdff$29' with global clock.
+Creating register for signal `\counter_equiv.$formal$counter_equiv.v:44$1_EN' using process `\counter_equiv.$proc$counter_equiv.v:44$4'.
+  created $ff cell `$procdff$30' with global clock.
+
+2.3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+2.3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `reference_counter.$proc$counter_equiv.v:0$16'.
+Found and cleaned up 2 empty switches in `\reference_counter.$proc$counter_equiv.v:9$14'.
+Removing empty process `reference_counter.$proc$counter_equiv.v:9$14'.
+Removing empty process `implementation_counter.$proc$counter_equiv.v:0$13'.
+Found and cleaned up 2 empty switches in `\implementation_counter.$proc$counter_equiv.v:25$11'.
+Removing empty process `implementation_counter.$proc$counter_equiv.v:25$11'.
+Removing empty process `counter_equiv.$proc$counter_equiv.v:0$9'.
+Removing empty process `counter_equiv.$proc$counter_equiv.v:44$4'.
+Cleaned up 4 empty switches.
+
+2.3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module reference_counter.
+Optimizing module implementation_counter.
+Optimizing module counter_equiv.
+
+2.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module reference_counter.
+Optimizing module implementation_counter.
+Optimizing module counter_equiv.
+
+2.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \reference_counter..
+Finding unused cells or wires in module \implementation_counter..
+Finding unused cells or wires in module \counter_equiv..
+Removed 0 unused cells and 13 unused wires.
+<suppressed ~3 debug messages>
+
+2.6. Executing CHECK pass (checking for obvious problems).
+Checking module counter_equiv...
+Warning: Wire counter_equiv.\clk is used but has no driver.
+Checking module implementation_counter...
+Checking module reference_counter...
+Found and reported 1 problems.
+
+2.7. Executing OPT pass (performing simple optimizations).
+
+2.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module counter_equiv.
+Optimizing module implementation_counter.
+Optimizing module reference_counter.
+
+2.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\counter_equiv'.
+Finding identical cells in module `\implementation_counter'.
+Finding identical cells in module `\reference_counter'.
+Removed a total of 0 cells.
+
+2.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \counter_equiv..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Running muxtree optimizer on module \implementation_counter..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \reference_counter..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~2 debug messages>
+
+2.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \counter_equiv.
+  Optimizing cells in module \implementation_counter.
+  Optimizing cells in module \reference_counter.
+Performed a total of 0 changes.
+
+2.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\counter_equiv'.
+Finding identical cells in module `\implementation_counter'.
+Finding identical cells in module `\reference_counter'.
+Removed a total of 0 cells.
+
+2.7.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \counter_equiv..
+Finding unused cells or wires in module \implementation_counter..
+Finding unused cells or wires in module \reference_counter..
+
+2.7.7. Executing OPT_EXPR pass (perform const folding).
+Optimizing module counter_equiv.
+Optimizing module implementation_counter.
+Optimizing module reference_counter.
+
+2.7.8. Finished OPT passes. (There is nothing left to do.)
+
+2.8. Executing WREDUCE pass (reducing word size of cells).
+
+2.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \counter_equiv..
+Finding unused cells or wires in module \implementation_counter..
+Finding unused cells or wires in module \reference_counter..
+
+2.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+2.11. Executing OPT pass (performing simple optimizations).
+
+2.11.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module counter_equiv.
+Optimizing module implementation_counter.
+Optimizing module reference_counter.
+
+2.11.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\counter_equiv'.
+Finding identical cells in module `\implementation_counter'.
+Finding identical cells in module `\reference_counter'.
+Removed a total of 0 cells.
+
+2.11.3. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \counter_equiv..
+Finding unused cells or wires in module \implementation_counter..
+Finding unused cells or wires in module \reference_counter..
+
+2.11.4. Finished fast OPT passes.
+
+2.12. Printing statistics.
+
+=== counter_equiv ===
+
+   Number of wires:                  8
+   Number of wire bits:             14
+   Number of public wires:           5
+   Number of public wire bits:      11
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  8
+     $anyseq                         2
+     $assert                         1
+     $eq                             1
+     $ff                             2
+     implementation_counter          1
+     reference_counter               1
+
+=== implementation_counter ===
+
+   Number of wires:                  7
+   Number of wire bits:             19
+   Number of public wires:           4
+   Number of public wire bits:       7
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  4
+     $add                            1
+     $dff                            1
+     $mux                            2
+
+=== reference_counter ===
+
+   Number of wires:                  7
+   Number of wire bits:             19
+   Number of public wires:           4
+   Number of public wire bits:       7
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  4
+     $add                            1
+     $dff                            1
+     $mux                            2
+
+=== design hierarchy ===
+
+   counter_equiv                     1
+     implementation_counter          1
+     reference_counter               1
+
+   Number of wires:                 22
+   Number of wire bits:             52
+   Number of public wires:          13
+   Number of public wire bits:      25
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 14
+     $add                            2
+     $anyseq                         2
+     $assert                         1
+     $dff                            2
+     $eq                             1
+     $ff                             2
+     $mux                            4
+
+2.13. Executing CHECK pass (checking for obvious problems).
+Checking module counter_equiv...
+Warning: Wire counter_equiv.\clk is used but has no driver.
+Checking module implementation_counter...
+Checking module reference_counter...
+Found and reported 1 problems.
+
+3. Executing HIERARCHY pass (managing design hierarchy).
+
+3.1. Analyzing design hierarchy..
+Top module:  \counter_equiv
+Used module:     \implementation_counter
+Used module:     \reference_counter
+
+3.2. Analyzing design hierarchy..
+Top module:  \counter_equiv
+Used module:     \implementation_counter
+Used module:     \reference_counter
+Removed 0 unused modules.
+Module counter_equiv directly or indirectly contains formal properties -> setting "keep" attribute.
+
+4. Executing jny backend.
+
+5. Executing RTLIL backend.
+Output filename: ../model/design.il
+
+Warnings: 1 unique messages, 2 total
+End of script. Logfile hash: 6b95cf7e95, CPU: user 0.03s system 0.04s, MEM: 16.43 MB peak
+Yosys 0.33 (git sha1 2584903a060)
+Time spent: 29% 2x hierarchy (0 sec), 19% 5x opt_expr (0 sec), ...

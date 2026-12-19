@@ -20,6 +20,7 @@ ENV/
 !.env.example
 *.pem
 *.key
+*.sh
 
 # Build artifacts
 build/

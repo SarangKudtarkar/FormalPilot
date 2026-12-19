@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FormalPilot | RTL Formal Verification</title>
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #0b1020;
+  --panel: #131b30;
+  --panel2: #18233b;
+  --text: #edf2ff;
+  --muted: #9baac5;
+  --line: #293653;
+  --blue: #78a9ff;
+  --green: #55d6a0;
+  --red: #ff7b89;
+  --yellow: #ffd27a;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: radial-gradient(circle at 15% 0%, #17284b 0, var(--bg) 42%);
+  color: var(--text);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+main { max-width: 1050px; margin: auto; padding: 42px 22px 70px; }
+header { margin-bottom: 30px; }
+.eyebrow {
+  color: var(--blue); font-size: 12px; font-weight: 800;
+  letter-spacing: .16em; text-transform: uppercase;
+}
+h1 { font-size: clamp(34px, 6vw, 54px); margin: 10px 0; letter-spacing: -.04em; }
+.subtitle { color: var(--muted); max-width: 700px; line-height: 1.7; }
+.panel {
+  background: rgba(19,27,48,.94);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 24px;
+  margin-top: 18px;
+}
+h2 { font-size: 19px; margin: 0 0 14px; }
+label { display: block; color: var(--muted); margin: 16px 0 8px; font-size: 13px; }
+select, input, button {
+  font: inherit; border-radius: 10px;
+}
+select {
+  width: 100%; padding: 13px; color: var(--text);
+  background: var(--panel2); border: 1px solid var(--line);
+}
+button {
+  margin-top: 18px; padding: 13px 20px; border: 0;
+  color: #071326; background: var(--blue); font-weight: 800;
+  cursor: pointer;
+}
+button:disabled { opacity: .55; cursor: wait; }
+.description { color: var(--muted); font-size: 14px; line-height: 1.6; }
+.status {
+  display: inline-block; padding: 7px 12px; border-radius: 20px;
+  background: var(--panel2); font-size: 13px; font-weight: 800;
+}
+.pass { color: var(--green); }
+.fail { color: var(--red); }
+.unknown { color: var(--yellow); }
+pre {
+  white-space: pre-wrap; overflow-wrap: anywhere; max-height: 380px;
+  overflow: auto; background: #080d19; padding: 16px;
+  border-radius: 10px; border: 1px solid var(--line);
+  color: #c9d6ee; font-size: 12px; line-height: 1.55;
+}
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.metric {
+  background: var(--panel2); border: 1px solid var(--line);
+  padding: 15px; border-radius: 12px;
+}
+.metric strong { display: block; margin-bottom: 6px; }
+.muted { color: var(--muted); font-size: 13px; }
+.hidden { display: none; }
+footer { margin-top: 28px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+@media(max-width:650px) {
+  main { padding: 28px 14px 50px; }
+  .panel { padding: 18px; }
+  .grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="eyebrow">AI-assisted RTL verification</div>
+    <h1>FormalPilot</h1>
+    <p class="subtitle">
+      Run a formal equivalence check, inspect the PASS/FAIL result,
+      and use AI to explain a counterexample when one is found.
+    </p>
+  </header>
+
+  <section class="panel">
+    <h2>Run a demonstration</h2>
+    <label for="example">Select a formal example</label>
+    <select id="example">
+      <option value="mux_pass">MUX equivalence - PASS</option>
+      <option value="mux_fail">MUX equivalence - FAIL</option>
+    </select>
+    <p id="description" class="description">
+      Reference and implementation use the same mux logic.
+    </p>
+    <button id="run">Run formal verification</button>
+    <p id="message" class="muted" role="status"></p>
+  </section>
+
+  <section id="result" class="panel hidden">
+    <h2>Verification result</h2>
+    <p><span id="status" class="status">Waiting</span></p>
+    <div class="grid">
+      <div class="metric">
+        <strong>Formal engine</strong>
+        <span id="formal-status" class="muted">-</span>
+      </div>
+      <div class="metric">
+        <strong>AI diagnosis</strong>
+        <span id="ai-status" class="muted">-</span>
+      </div>
+    </div>
+
+    <div id="diagnosis" class="hidden">
+      <h2 style="margin-top:24px">AI counterexample diagnosis</h2>
+      <div class="grid">
+        <div class="metric"><strong>Failure type</strong><span id="failure-type"></span></div>
+        <div class="metric"><strong>Severity</strong><span id="severity"></span></div>
+        <div class="metric"><strong>Confidence</strong><span id="confidence"></span></div>
+        <div class="metric"><strong>Affected signals</strong><span id="signals"></span></div>
+      </div>
+      <h2 style="margin-top:22px">Likely root cause</h2>
+      <p id="root-cause" class="description"></p>
+      <h2>Counterexample explanation</h2>
+      <p id="explanation" class="description"></p>
+      <h2>Recommended action</h2>
+      <p id="action" class="description"></p>
+      <h2>Evidence limitations</h2>
+      <p id="limitations" class="description"></p>
+    </div>
+
+    <div id="diagnosis-error" class="hidden">
+      <h2 style="margin-top:24px">AI diagnosis unavailable</h2>
+      <p id="diagnosis-error-text" class="description"></p>
+    </div>
+
+    <h2 style="margin-top:24px">Formal tool output</h2>
+    <pre id="log"></pre>
+    <div id="waveform" class="hidden">
+      <h2>Counterexample waveform evidence</h2>
+      <pre id="waveform-data"></pre>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Demo environment</h2>
+    <div class="grid">
+      <div class="metric"><strong>Yosys</strong><span id="yosys" class="muted">Checking...</span></div>
+      <div class="metric"><strong>SymbiYosys</strong><span id="sby" class="muted">Checking...</span></div>
+      <div class="metric"><strong>Z3</strong><span id="z3" class="muted">Checking...</span></div>
+      <div class="metric"><strong>Gemini</strong><span id="gemini" class="muted">Checking...</span></div>
+    </div>
+  </section>
+
+  <footer>
+    Public demo runs predefined examples only. It does not execute uploaded RTL
+    or user-supplied SBY projects. A PASS result applies only to the selected
+    demonstration property and configuration.
+  </footer>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+
+const descriptions = {
+  mux_pass: "Reference and implementation use the same mux logic.",
+  mux_fail: "The implementation selects the inputs in the wrong order."
+};
+
+$("example").addEventListener("change", () => {
+  $("description").textContent = descriptions[$("example").value];
+});
+
+async function loadHealth() {
+  try {
+    const response = await fetch("/api/health");
+    const data = await response.json();
+    for (const tool of ["yosys", "sby", "z3"]) {
+      $(tool).textContent = data.tools[tool] ? "Available" : "Missing";
+    }
+    $("gemini").textContent = data.gemini_configured
+      ? "API key configured" : "Not configured";
+  } catch {
+    for (const tool of ["yosys", "sby", "z3", "gemini"]) {
+      $(tool).textContent = "Unavailable";
+    }
+  }
+}
+
+function showDiagnosis(d) {
+  $("diagnosis").classList.remove("hidden");
+  $("failure-type").textContent = d.failure_type;
+  $("severity").textContent = d.severity;
+  $("confidence").textContent = `${Math.round(d.confidence * 100)}%`;
+  $("signals").textContent = (d.affected_signals || []).join(", ") || "None listed";
+  $("root-cause").textContent = d.root_cause;
+  $("explanation").textContent = d.counterexample_explanation;
+  $("action").textContent = d.recommended_action;
+  $("limitations").textContent =
+    (d.evidence_limitations || []).join("; ") || "None reported";
+}
+
+$("run").addEventListener("click", async () => {
+  const button = $("run");
+  button.disabled = true;
+  $("message").textContent = "Running formal verification...";
+  $("result").classList.remove("hidden");
+  $("diagnosis").classList.add("hidden");
+  $("diagnosis-error").classList.add("hidden");
+  $("waveform").classList.add("hidden");
+  $("status").textContent = "RUNNING";
+  $("status").className = "status unknown";
+  $("formal-status").textContent = "Running...";
+  $("ai-status").textContent = "Waiting";
+  $("log").textContent = "";
+
+  try {
+    const response = await fetch("/api/verify", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({
+        example: $("example").value,
+        timeout: 30
+      })
+    });
+
+    const data = await response.json();
+    if (!response.ok) {
+      throw new Error(data.detail || "Verification request failed.");
+    }
+
+    const status = data.formal_status || "UNKNOWN";
+    $("status").textContent = status;
+    $("status").className = "status " +
+      (status === "PASS" ? "pass" : status === "FAIL" ? "fail" : "unknown");
+    $("formal-status").textContent = status;
+    $("log").textContent = data.formal_log || "No formal log returned.";
+
+    if (data.diagnosis) {
+      $("ai-status").textContent = "Completed";
+      showDiagnosis(data.diagnosis);
+    } else if (data.diagnosis_error) {
+      $("ai-status").textContent = "Unavailable";
+      $("diagnosis-error").classList.remove("hidden");
+      $("diagnosis-error-text").textContent = data.diagnosis_error;
+    } else {
+      $("ai-status").textContent =
+        status === "PASS" ? "Not needed for PASS" : "Not run";
+    }
+
+    if (data.vcd_evidence) {
+      $("waveform").classList.remove("hidden");
+      $("waveform-data").textContent =
+        JSON.stringify(data.vcd_evidence, null, 2);
+    }
+
+    $("message").textContent = "Verification request completed.";
+  } catch (error) {
+    $("status").textContent = "ERROR";
+    $("status").className = "status fail";
+    $("formal-status").textContent = "Request failed";
+    $("message").textContent = error.message;
+  } finally {
+    button.disabled = false;
+  }
+});
+
+loadHealth();
+</script>
+</body>
+</html>

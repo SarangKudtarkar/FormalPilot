@@ -1,0 +1,135 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.33 (git sha1 2584903a060)
+
+
+-- Executing script file `design_smt2.ys' --
+
+1. Executing RTLIL frontend.
+Input filename: design_prep.il
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \counter_equiv
+Used module:     \reference_counter
+Used module:     \implementation_counter
+
+2.2. Analyzing design hierarchy..
+Top module:  \counter_equiv
+Used module:     \reference_counter
+Used module:     \implementation_counter
+Removed 0 unused modules.
+Module counter_equiv directly or indirectly contains formal properties -> setting "keep" attribute.
+
+3. Executing FORMALFF pass.
+
+4. Executing DFFUNMAP pass (unmap clock enable and synchronous reset from FFs).
+
+5. Printing statistics.
+
+=== reference_counter ===
+
+   Number of wires:                  8
+   Number of wire bits:             20
+   Number of public wires:           4
+   Number of public wire bits:       7
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  6
+     $add                            1
+     $assume                         1
+     $ff                             1
+     $mux                            2
+     $not                            1
+
+=== implementation_counter ===
+
+   Number of wires:                  8
+   Number of wire bits:             20
+   Number of public wires:           4
+   Number of public wire bits:       7
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  6
+     $add                            1
+     $assume                         1
+     $ff                             1
+     $mux                            2
+     $not                            1
+
+=== counter_equiv ===
+
+   Number of wires:                  8
+   Number of wire bits:             14
+   Number of public wires:           6
+   Number of public wire bits:      12
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  9
+     $anyinit                        1
+     $anyseq                         3
+     $assert                         1
+     $eq                             1
+     $ff                             1
+     implementation_counter          1
+     reference_counter               1
+
+=== design hierarchy ===
+
+   counter_equiv                     1
+     implementation_counter          1
+     reference_counter               1
+
+   Number of wires:                 24
+   Number of wire bits:             54
+   Number of public wires:          14
+   Number of public wire bits:      26
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 19
+     $add                            2
+     $anyinit                        1
+     $anyseq                         3
+     $assert                         1
+     $assume                         2
+     $eq                             1
+     $ff                             3
+     $mux                            4
+     $not                            2
+
+6. Executing SMT2 backend.
+
+6.1. Executing BMUXMAP pass.
+
+6.2. Executing DEMUXMAP pass.
+Creating SMT-LIBv2 representation of module implementation_counter.
+Creating SMT-LIBv2 representation of module reference_counter.
+Creating SMT-LIBv2 representation of module counter_equiv.
+
+End of script. Logfile hash: 62a1ba7d03, CPU: user 0.02s system 0.01s, MEM: 16.43 MB peak
+Yosys 0.33 (git sha1 2584903a060)
+Time spent: 68% 2x write_smt2 (0 sec), 16% 2x read_rtlil (0 sec), ...

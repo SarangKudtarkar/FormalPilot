@@ -277,5 +277,77 @@ def diagnose(
         print(f"[red]Diagnosis failed: {exc}[/red]")
         raise typer.Exit(code=1)
 
+
+
+@app.command()
+def repair(
+    project: Path = typer.Argument(
+        ...,
+        exists=True,
+        dir_okay=False,
+        readable=True,
+        help="SymbiYosys .sby project."
+    ),
+    rtl_file: Path = typer.Argument(
+        ...,
+        exists=True,
+        dir_okay=False,
+        readable=True,
+        help="RTL source file to repair."
+    ),
+    timeout: int = typer.Option(
+        300,
+        min=1,
+        max=3600,
+        help="Timeout per formal execution in seconds."
+    ),
+):
+    """Generate an RTL repair candidate and formally validate it."""
+
+    from formalpilot.repair import repair_project
+
+    try:
+        print("[cyan]Starting FormalPilot RTL repair workflow...[/cyan]")
+
+        result = repair_project(
+            project_file=project,
+            rtl_file=rtl_file,
+            timeout=timeout,
+        )
+
+        if result["status"] == "NOT_REPAIRED":
+            print(f"[yellow]{result['reason']}[/yellow]")
+            raise typer.Exit(code=1)
+
+        report = result["report"]
+
+        print("\n[bold]Repair summary[/bold]")
+        print(report["change_summary"])
+        print(f"Baseline: {report['baseline_status']}")
+        print(f"Candidate: {report['candidate_status']}")
+        print(f"Confidence: {report['confidence']:.2f}")
+
+        if result["status"] == "PASS":
+            print("\n[bold green]CANDIDATE PASSED FORMAL VERIFICATION[/bold green]")
+        else:
+            print("\n[bold red]CANDIDATE NOT PROVEN[/bold red]")
+
+        print(f"Candidate RTL: {report['candidate_rtl']}")
+        print(f"Diff: {report['diff_file']}")
+        print(f"Report: {result['report_file']}")
+
+        if result["diff"]:
+            print("\n[bold]Proposed RTL diff[/bold]")
+            print(result["diff"])
+
+        if result["status"] != "PASS":
+            raise typer.Exit(code=1)
+
+    except typer.Exit:
+        raise
+    except Exception as exc:
+        print(f"[red]Repair workflow failed: {exc}[/red]")
+        raise typer.Exit(code=1)
+
 if __name__ == "__main__":
     app()

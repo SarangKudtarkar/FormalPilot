@@ -1,0 +1,13 @@
+[options]
+mode prove
+depth 20
+
+[engines]
+smtbmc z3
+
+[script]
+read -formal counter_equiv.v
+prep -top counter_equiv
+
+[files]
+counter_equiv.v

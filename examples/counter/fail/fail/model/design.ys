@@ -1,0 +1,8 @@
+# running in fail/src/
+read -formal counter_equiv.v
+prep -top counter_equiv
+
+hierarchy -smtcheck
+rename -witness
+write_jny -no-connections ../model/design.json
+write_rtlil ../model/design.il
